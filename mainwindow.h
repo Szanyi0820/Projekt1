@@ -36,12 +36,10 @@ private:
 
     std::vector<double> threadTimes;
 
-    // NEW: viewport
     double centerX = -0.75;
     double centerY = 0.0;
-    double scale = 3.0 / 800.0;  // complex units per pixel
+    double scale = 3.0 / 800.0; 
 
-    // panning
     bool dragging = false;
     QPoint lastMouse;
 
