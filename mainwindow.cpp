@@ -155,7 +155,7 @@ QImage MainWindow::renderMandelbrot(int width, int height, int threads)
                 std::complex<double> c(real, imag);
                 std::complex<double> z = c;
 
-                int iter = 0, maxIter = 500;
+                int iter = 0, maxIter = 1000;
                 while (abs(z) < 2.0 && iter < maxIter) {
                     z = z * z + c;
                     iter++;
