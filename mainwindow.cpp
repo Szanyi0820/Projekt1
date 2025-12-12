@@ -7,10 +7,6 @@
 #include <QWheelEvent>
 #include <QMouseEvent>
 
-// ================================================================
-// Constructor / Destructor
-// ================================================================
-
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
@@ -22,10 +18,6 @@ MainWindow::MainWindow(QWidget *parent)
 
     connect(&watcher, &QFutureWatcher<QImage>::finished,
             this, &MainWindow::onRenderFinished);
-
-    // ------------------------------------------------------------
-    // Default zoom target: Seahorse Valley (beautiful infinite zoom)
-    // ------------------------------------------------------------
     centerX = -0.743643887037151;
     centerY =  0.131825904205330;
 
@@ -37,10 +29,6 @@ MainWindow::~MainWindow()
 {
     delete ui;
 }
-
-// ================================================================
-// Mouse WHEEL = Infinite zoom into SEA HORSE VALLEY
-// ================================================================
 
 void MainWindow::wheelEvent(QWheelEvent *event)
 {
@@ -55,10 +43,6 @@ void MainWindow::wheelEvent(QWheelEvent *event)
 
     onRender();
 }
-
-// ================================================================
-// Mouse DRAG = Panning
-// ================================================================
 
 void MainWindow::mousePressEvent(QMouseEvent *event)
 {
@@ -87,10 +71,6 @@ void MainWindow::mouseReleaseEvent(QMouseEvent *)
     dragging = false;
 }
 
-// ================================================================
-// Render Button
-// ================================================================
-
 void MainWindow::onRender()
 {
     int threads = ui->threadSpin->value();
@@ -105,10 +85,6 @@ void MainWindow::onRender()
 
     watcher.setFuture(future);
 }
-
-// ================================================================
-// Rendering Finished
-// ================================================================
 
 void MainWindow::onRenderFinished()
 {
@@ -125,11 +101,6 @@ void MainWindow::onRenderFinished()
         ui->tableTimes->setItem(t, 1, new QTableWidgetItem(QString::number(threadTimes[t])));
     }
 }
-
-// ================================================================
-// Mandelbrot Rendering (multi-threaded)
-// With infinite zoom from centerX, centerY, scale
-// ================================================================
 
 QImage MainWindow::renderMandelbrot(int width, int height, int threads)
 {
