@@ -35,7 +35,6 @@ void MainWindow::wheelEvent(QWheelEvent *event)
     if (mandelbrotImage.isNull())
         return;
 
-    // Fixed-point zoom (fullscreen center)
     double steps = event->angleDelta().y() / 120.0;
     double zoom = pow(0.9, steps); // smooth infinite zoom
 
@@ -119,7 +118,6 @@ QImage MainWindow::renderMandelbrot(int width, int height, int threads)
         {
             for (int x = 0; x < width; x++)
             {
-                // Convert pixel → complex plane using infinite zoom math
                 double real = (x - width  / 2.0) * scale + centerX;
                 double imag = (y - height / 2.0) * scale + centerY;
 
